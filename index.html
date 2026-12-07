@@ -208,7 +208,7 @@ function calc(){
   if(num('od')) rows.push(['Deductions & Advances','خصم يدوي أو سلفة',-num('od')]);
   const bonus=rows.reduce((s,x)=>s+x[2],0); let total=comm0+bonus;
   window.__last=Object.fromEntries(rows.map(x=>[x[0],x[2]])); window.__last.comm=comm0;
-  const m=((total%5)+5)%5; total = m>=1? total+5-m : total-m; total=Math.max(0,total);
+  total=Math.max(0,total);
   $('tot').firstChild.nodeValue=fmt(total);
   $('meta').textContent=`${t} · صافي مبيعات ${fmt(net)} · ${net>0?pct(total/net)+' من المبيعات':''}`;
   const pills=[]; if(tb>0) pills.push(`تحقيق ${Math.floor(ach*100)}%`); if(r>=20) pills.push('المرتجعات بتقلل مرتبك'); if(pr) pills.push(`ترقية: الشهر ${pr}`);
@@ -223,7 +223,7 @@ function calc(){
     tr('head','Base Salary and Commisions',cnote,comm0)+
     `<tr class="head"><td>Total Bonus 🎁</td><td>${bonus<0?'−':''}${fmt(Math.abs(bonus))}</td></tr>`+
     rows.map(([a,b,v])=>tr('sub',a,b,v)).join('')+
-    `<tr class="tot"><td>Net Salary 🔥<small>بعد التقريب لأقرب 5</small></td><td>${fmt(total)}</td></tr>`;
+    `<tr class="tot"><td>Net Salary 🔥</td><td>${fmt(total)}</td></tr>`;
   try{localStorage.setItem('salcalc2',JSON.stringify(Object.fromEntries(IDS.map(i=>[i,$(i).type==='checkbox'?$(i).checked:$(i).value]))))}catch(e){}
 }
 try{const s=JSON.parse(localStorage.getItem('salcalc2')||'null'); if(s) for(const i of IDS){ if(i in s){ if($(i).type==='checkbox') $(i).checked=s[i]; else $(i).value=s[i]; if(i==='t') setMonthOpts(); } }}catch(e){}
